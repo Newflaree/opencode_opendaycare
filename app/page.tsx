@@ -19,7 +19,7 @@ export default function Home() {
       </div>
 
       <Link
-        href="/crear-publicacion"
+        href="/posts/new"
         className="mb-6 flex items-center gap-3.5 rounded-[18px] border border-card-border bg-card px-[18px] py-3.5 shadow-composer"
       >
         <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-accent font-display text-[16px] font-semibold text-white">

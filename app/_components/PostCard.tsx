@@ -53,8 +53,7 @@ export default function PostCard({ post }: { post: Post }) {
 
       {post.photoLabel && (
         <Link
-          href="/detalle-publicacion"
-          className="mt-3.5 flex h-[200px] flex-col items-center justify-center gap-2 rounded-[16px] border-[1.5px] border-dashed border-photo-border bg-photo text-photo-ink"
+          href={`/posts/${post.id}`}
         >
           <Icon className="size-[30px]" strokeWidth={1.7}>
             <rect x="3" y="3" width="18" height="18" rx="2" />
@@ -73,7 +72,7 @@ export default function PostCard({ post }: { post: Post }) {
           {post.likes}
         </span>
         <Link
-          href="/detalle-publicacion"
+          href={`/posts/${post.id}`}
           className="flex items-center gap-[7px] text-sm font-bold text-muted-dark"
         >
           <Icon className="size-[18px]">
@@ -83,7 +82,7 @@ export default function PostCard({ post }: { post: Post }) {
         </Link>
         <span className="flex-1" />
         <Link
-          href="/crear-publicacion"
+          href={`/posts/${post.id}/edit`}
           className="text-sm font-extrabold text-coral-dark"
         >
           Editar
