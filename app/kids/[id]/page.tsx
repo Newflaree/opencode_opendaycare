@@ -94,6 +94,8 @@ function ParentRow({ parent }: { parent: Parent }) {
   );
 }
 
+export const instant = false;
+
 export default async function KidDetailPage({
   params,
 }: PageProps<"/kids/[id]">) {
