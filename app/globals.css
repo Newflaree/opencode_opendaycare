@@ -61,6 +61,7 @@
   --shadow-card: 0 4px 16px -12px rgb(120 90 60 / 0.5);
   --shadow-composer: 0 4px 14px -10px rgb(120 90 60 / 0.4);
   --shadow-cta: 0 8px 18px -8px rgb(238 129 100 / 0.75);
+  --shadow-kid: 0 4px 14px -12px rgb(120 90 60 / 0.5); /* kid list cards */
 }
 
 /*
