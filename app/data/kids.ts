@@ -40,6 +40,29 @@ export function parentCountLabel(parents: Parent[]): string {
   return `${parents.length} padres vinculados`;
 }
 
+/** Visible badge label per parent status. */
+export const PARENT_STATUS_LABELS: Record<ParentStatus, string> = {
+  active: "ACTIVA",
+  pending: "PENDIENTE",
+};
+
+/** Sub-line note per parent status, shown after the relation. */
+export const PARENT_STATUS_NOTES: Record<ParentStatus, string> = {
+  active: "activa",
+  pending: "invitación enviada",
+};
+
+export type ParentStatusStyle = {
+  /** Badge colors. */
+  badge: { background: string; ink: string };
+};
+
+/** Badge colors per parent status, from the mockup. */
+export const PARENT_STATUS_STYLES: Record<ParentStatus, ParentStatusStyle> = {
+  active: { badge: { background: "#CFEBD8", ink: "#3E9B6C" } },
+  pending: { badge: { background: "#F7E7A6", ink: "#9A7B1E" } },
+};
+
 export const kids: Kid[] = [
   {
     id: "mateo-fernandez",
