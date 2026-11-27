@@ -50,9 +50,9 @@ type NavItem = {
 
 const NAV_ITEMS: NavItem[] = [
   { href: "/", label: "Feed", icon: FeedIcon, exact: true },
-  { href: "/ninos", label: "Niños", icon: KidsIcon },
-  { href: "/avisos", label: "Avisos", icon: NoticesIcon },
-  { href: "/mi-cuenta", label: "Mi cuenta", icon: AccountIcon },
+  { href: "/kids", label: "Niños", icon: KidsIcon },
+  { href: "/notices", label: "Avisos", icon: NoticesIcon },
+  { href: "/account", label: "Mi cuenta", icon: AccountIcon },
 ];
 
 export default function Sidebar() {
@@ -111,7 +111,7 @@ export default function Sidebar() {
         </Link>
 
         <Link
-          href="/crear-publicacion"
+          href="/posts/new"
           onClick={closeMenu}
           className="mb-[18px] flex w-full items-center justify-center gap-2 rounded-[14px] bg-linear-to-b from-cta-from to-cta-to px-3 py-3 text-[14.5px] font-extrabold text-white shadow-cta"
         >
