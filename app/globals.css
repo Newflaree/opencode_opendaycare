@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+/*
+ * OpenDayCare design tokens — palette from references/pantallas/feed.dc.html.
+ * `inline` inlines token values into utilities (required for the font
+ * variables defined by next/font on <html>).
+ */
+@theme inline {
+  /* Typography: Nunito for body text, Fredoka for headings/names */
+  --font-sans: var(--font-nunito);
+  --font-display: var(--font-fredoka);
+
+  /* Surfaces */
+  --color-cream: #f6ecdf; /* page background */
+  --color-card: #fffdf9; /* sidebar + post cards */
+  --color-card-border: #ece0d0;
+  --color-card-border-soft: #f0e6d8; /* post footer divider */
+  --color-divider: #e7dac8; /* "PUBLICADO HOY" rule */
+  --color-scrollbar-thumb: #e4d6c4;
+
+  /* Ink */
+  --color-ink: #3f362e; /* headings */
+  --color-ink-soft: #4a4038; /* post body text */
+  --color-muted: #a89a8b; /* secondary text */
+  --color-muted-dark: #94887b; /* icons, counts */
+  --color-nav-inactive: #6e6359; /* inactive nav links */
+  --color-label: #8a7c6d; /* "PUBLICADO HOY" */
+
+  /* Coral */
+  --color-coral: #d9583c; /* primary accent */
+  --color-coral-soft: #e0654a; /* likes */
+  --color-coral-dark: #c5503a; /* "Editar" */
+  --color-coral-tint: #fbe3d8; /* active nav + camera chip */
+  --color-accent: #f2937a; /* teacher avatar, logo gradient end */
+
+  /* "Nueva publicación" gradient */
+  --color-cta-from: #f4977e;
+  --color-cta-to: #ee8164;
+
+  /* Logo gradient */
+  --color-logo-from: #f8c3a8;
+
+  /* Post type badges */
+  --color-achievement: #3e9b6c;
+  --color-achievement-tint: #cfebd8;
+  --color-activity: #2e89a6;
+  --color-activity-tint: #c7e7f1;
+  --color-announcement: #4e72c8;
+  --color-announcement-tint: #ccd8f4;
+
+  /* Child avatar */
+  --color-child: #a9d9e8;
+  --color-child-ink: #1f7a93;
+
+  /* Dashed photo placeholder */
+  --color-photo: #f4ece1;
+  --color-photo-border: #dbcdba;
+  --color-photo-ink: #b0a290;
+
+  /* Shadows */
+  --shadow-card: 0 4px 16px -12px rgb(120 90 60 / 0.5);
+  --shadow-composer: 0 4px 14px -10px rgb(120 90 60 / 0.4);
+  --shadow-cta: 0 8px 18px -8px rgb(238 129 100 / 0.75);
+}
+
+/*
+ * Scrollbar like the mockup. Raw values instead of var(--color-scrollbar-thumb)
+ * because Tailwind only emits theme variables that are used by utilities.
+ * Keep #e4d6c4 in sync with the token above.
+ */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #e4d6c4;
+  border-radius: 8px;
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
