@@ -1,7 +1,7 @@
 import Link from "next/link";
-import Icon from "./_components/Icon";
-import PostCard from "./_components/PostCard";
-import { posts } from "./data/posts";
+import Icon from "../_components/Icon";
+import PostCard from "../_components/PostCard";
+import { posts } from "../data/posts";
 
 export default function Home() {
   return (

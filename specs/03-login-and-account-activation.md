@@ -1,6 +1,6 @@
 # SPEC 03 — Login `/auth/login` y activación de cuenta `/auth/activate`
 
-> **Estado:** Draft
+> **Estado:** Approved
 > **Depende on:** SPEC 01
 > **Fecha:** 2026-12-04
 > **Objetivo:** Implementar `references/pantallas/login.dc.html` como `/auth/login` (sin el selector "INGRESO COMO" — decisión del usuario) y `references/pantallas/activar-cuenta.dc.html` como `/auth/activate`, visualmente idénticos a los mockups, estáticos y sin backend, reestructurando el shell con el route group `(dashboard)` para que las pantallas de auth rendericen sin sidebar.
