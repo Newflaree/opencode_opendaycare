@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 
 export default function LoginPage() {
   return (
-    <div className="grid min-h-screen grid-cols-1 bg-auth-bg md:grid-cols-[1.05fr_1fr]">
+    <div className="grid min-h-screen grid-cols-1 bg-auth-bg leading-[normal] md:grid-cols-[1.05fr_1fr]">
       {/* Branding panel (hidden on mobile) */}
       <div className="relative hidden flex-col justify-between overflow-hidden bg-linear-[155deg,var(--color-brand-from)_0%,var(--color-brand-mid)_45%,var(--color-brand-to)_100%] px-[60px] py-[56px] text-white md:flex">
         {/* Decorative circles */}

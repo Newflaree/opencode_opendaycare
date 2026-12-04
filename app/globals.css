@@ -64,6 +64,7 @@
   --color-brand-mid: #f2937a;
   --color-brand-to: #ec7e62;
   --color-input-border: #eadfd0; /* auth form input border */
+  --color-input-border-active: #f2a78e; /* password input (shown active in mockup) */
   --color-placeholder: #b6a99b; /* input placeholder text */
   --color-consent-bg: #fbf1d6; /* consent checkbox card */
   --color-consent-ink: #8a7234;
