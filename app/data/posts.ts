@@ -3,7 +3,16 @@
  * Ready to be swapped for a database source in a future spec.
  */
 
-export type PostType = "achievement" | "activity" | "announcement";
+export const POST_TYPES = [
+  "meal",
+  "nap",
+  "activity",
+  "achievement",
+  "mood",
+  "photo",
+  "announcement",
+] as const;
+export type PostType = (typeof POST_TYPES)[number];
 
 export type Post = {
   id: string;
@@ -23,8 +32,12 @@ export type Post = {
 
 /** Visible badge label per post type. */
 export const POST_TYPE_LABELS: Record<PostType, string> = {
-  achievement: "LOGRO",
+  meal: "COMIDA",
+  nap: "SIESTA",
   activity: "ACTIVIDAD",
+  achievement: "LOGRO",
+  mood: "ÁNIMO",
+  photo: "FOTO",
   announcement: "ANUNCIO",
 };
 
@@ -41,14 +54,34 @@ export type PostTypeStyle = {
 
 /** Badge and avatar colors per post type, from the mockup. */
 export const POST_TYPE_STYLES: Record<PostType, PostTypeStyle> = {
-  achievement: {
-    color: "#3E9B6C",
-    tint: "#CFEBD8",
+  meal: {
+    color: "#9A7B1E",
+    tint: "#F7E7A6",
+    avatar: CHILD_AVATAR,
+  },
+  nap: {
+    color: "#7B5FC0",
+    tint: "#E7DCF6",
     avatar: CHILD_AVATAR,
   },
   activity: {
     color: "#2E89A6",
     tint: "#C7E7F1",
+    avatar: CHILD_AVATAR,
+  },
+  achievement: {
+    color: "#3E9B6C",
+    tint: "#CFEBD8",
+    avatar: CHILD_AVATAR,
+  },
+  mood: {
+    color: "#C56486",
+    tint: "#F9D2DE",
+    avatar: CHILD_AVATAR,
+  },
+  photo: {
+    color: "#D9684A",
+    tint: "#FBD8CC",
     avatar: CHILD_AVATAR,
   },
   announcement: {
