@@ -1,14 +1,8 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Icon from "../../../_components/Icon";
-import {
-  kids,
-  PARENT_STATUS_LABELS,
-  PARENT_STATUS_NOTES,
-  PARENT_STATUS_STYLES,
-  type Kid,
-  type Parent,
-} from "../../../data/kids";
+import LinkedParentsCard from "../../../_components/LinkedParentsCard";
+import { kids, type Kid } from "../../../data/kids";
 
 export function generateStaticParams() {
   return kids.map((kid) => ({ id: kid.id }));
@@ -57,39 +51,6 @@ function InfoCard({ kid }: { kid: Kid }) {
           </span>
         </div>
       ))}
-    </div>
-  );
-}
-
-function ParentRow({ parent }: { parent: Parent }) {
-  const statusStyle = PARENT_STATUS_STYLES[parent.status];
-
-  return (
-    <div className="flex items-center gap-3">
-      <span
-        style={{
-          backgroundColor: parent.avatar.background,
-          color: parent.avatar.ink,
-        }}
-        className="flex size-10 shrink-0 items-center justify-center rounded-full font-display text-[16px] font-semibold"
-      >
-        {parent.initial}
-      </span>
-      <div className="min-w-0 flex-1">
-        <div className="text-[14.5px] font-extrabold text-ink">{parent.name}</div>
-        <div className="text-[12.5px] text-muted">
-          {parent.relation} · {PARENT_STATUS_NOTES[parent.status]}
-        </div>
-      </div>
-      <span
-        style={{
-          backgroundColor: statusStyle.badge.background,
-          color: statusStyle.badge.ink,
-        }}
-        className="shrink-0 rounded-full px-[9px] py-1 text-[10.5px] font-extrabold"
-      >
-        {PARENT_STATUS_LABELS[parent.status]}
-      </span>
     </div>
   );
 }
@@ -160,29 +121,7 @@ export default async function KidDetailPage({
             Resumen del día
           </Link>
 
-          <div className="rounded-[16px] border border-card-border bg-card px-[18px] py-4">
-            <div className="mb-3.5 text-[12.5px] font-extrabold tracking-[0.8px] text-label">
-              PADRES VINCULADOS
-            </div>
-            <div className="flex flex-col gap-3.5">
-              {kid.parents.map((parent) => (
-                <ParentRow key={parent.name} parent={parent} />
-              ))}
-              <Link
-                href={`/kids/${kid.id}/link-parent`}
-                className="flex items-center gap-3 pt-2"
-              >
-                <span className="flex size-10 shrink-0 items-center justify-center rounded-full border-[1.5px] border-dashed border-[#D8CBBA] text-photo-ink">
-                  <Icon className="size-[18px]" strokeWidth={2.2}>
-                    <path d="M12 5v14M5 12h14" />
-                  </Icon>
-                </span>
-                <span className="text-[14.5px] font-extrabold text-coral-dark">
-                  Vincular otro padre
-                </span>
-              </Link>
-            </div>
-          </div>
+          <LinkedParentsCard kidName={kid.name} parents={kid.parents} />
         </div>
       </div>
     </div>

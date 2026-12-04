@@ -113,14 +113,14 @@ export default function LinkParentModal({
         <form
           role="dialog"
           aria-modal="true"
-          aria-labelledby="link-parent-title"
+          aria-labelledby="invite-parent-title"
           onSubmit={handleSubmit}
           className="my-10 w-full max-w-[480px] overflow-hidden rounded-[24px] border border-card-border bg-auth-bg shadow-[0_20px_50px_-24px_rgba(63,54,46,0.35)]"
         >
           <div className="flex items-center justify-between border-b border-card-border px-[26px] py-5">
             <div>
               <h2
-                id="link-parent-title"
+                id="invite-parent-title"
                 className="font-display text-[18px] font-semibold text-ink"
               >
                 Vincular padre
