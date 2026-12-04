@@ -56,24 +56,11 @@ export default function LinkParentModal({
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [relation, setRelation] = useState<Relation>("Mamá");
-  const [code, setCode] = useState("");
-
-  const reset = useCallback(() => {
-    setName("");
-    setEmail("");
-    setRelation("Mamá");
-    setCode("");
-  }, []);
+  const [code] = useState(generateInviteCode);
 
   const close = useCallback(() => {
-    reset();
     onClose();
-  }, [onClose, reset]);
-
-  useEffect(() => {
-    if (!open) return;
-    setCode(generateInviteCode());
-  }, [open]);
+  }, [onClose]);
 
   useEffect(() => {
     if (!open) return;

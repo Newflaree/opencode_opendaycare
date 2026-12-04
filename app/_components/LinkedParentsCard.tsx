@@ -93,7 +93,7 @@ export default function LinkedParentsCard({
           <button
             type="button"
             onClick={() => setModalOpen(true)}
-            className="flex items-center gap-3 pt-2"
+            className="flex cursor-pointer items-center gap-3 pt-2"
           >
             <span className="flex size-10 shrink-0 items-center justify-center rounded-full border-[1.5px] border-dashed border-[#D8CBBA] text-photo-ink">
               <Icon className="size-[18px]" strokeWidth={2.2}>
@@ -107,12 +107,14 @@ export default function LinkedParentsCard({
         </div>
       </div>
 
-      <LinkParentModal
-        open={modalOpen}
-        kidName={kidName}
-        onClose={() => setModalOpen(false)}
-        onSend={handleSend}
-      />
+      {modalOpen && (
+        <LinkParentModal
+          open={modalOpen}
+          kidName={kidName}
+          onClose={() => setModalOpen(false)}
+          onSend={handleSend}
+        />
+      )}
     </>
   );
 }

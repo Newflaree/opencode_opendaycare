@@ -1,6 +1,6 @@
 # SPEC 05 — Modal "Vincular padre" en `/kids/[id]`
 
-> **Estado:** Approved
+> **Estado:** Implemented
 > **Depende on:** SPEC 02, SPEC 04
 > **Fecha:** 2026-12-04
 > **Objetivo:** Implementar `references/pantallas/vincular-padre.dc.html` como un modal client-side que se abre desde "Vincular otro padre" de `/kids/[id]`, con NOMBRE y EMAIL validados y PARENTESCO elegible, agregando al padre como pendiente en memoria.
@@ -67,17 +67,17 @@ Convenciones:
 
 ## Criterios de aceptación
 
-- [ ] `npm run lint` y `npm run build` pasan sin errores ni warnings nuevos.
-- [ ] `/kids/[id]` con el modal cerrado es idéntico a `perfil-nino.dc.html` (tarjeta de padres incluida; el resto de la página no cambia).
-- [ ] "Vincular otro padre" abre el modal overlay sin navegación; grep reporta 0 matches de `link-parent` en `app/`.
-- [ ] El modal es fiel a `vincular-padre.dc.html` a 1280px: tarjeta 480px `#FBF4EC` radio 24px, header con "Vincular padre" (Fredoka 18px) + "a {nombre}" 13px + botón X `#F0E6D8`/`#94887B`, banner `#E3ECFB` con texto `#3F5694`, inputs borde 1.5px `#EADFD0` radio 14px.
-- [ ] Campos exactos: NOMBRE DEL PADRE/MADRE con placeholder "Ej. Diego Fernández"; EMAIL `type="email"` con placeholder "correo@ejemplo.com"; chips Mamá/Papá/Tutor/a con "Mamá" activa al abrir (borde `#9FB8EC`, fondo `#CCD8F4`, texto `#4E72C8`) y las otras dos inactivas.
-- [ ] El recuadro amarillo (`#FBF1D6`, borde dashed `#E6D08A`) muestra un código de 5 caracteres Fredoka 34px tracking 7px `#8A7234` + "Vence en 7 días"; el código difiere entre dos aperturas consecutivas.
-- [ ] "Enviar invitación" está deshabilitado con nombre vacío o email sin formato válido (p.ej. "diego@"), y se habilita solo con ambos válidos.
-- [ ] Enviar con datos válidos cierra el modal y agrega al padre a "PADRES VINCULADOS" con su inicial, avatar ciclado, línea "{parentesco} · invitación enviada" y badge "PENDIENTE" (`#F7E7A6`/`#9A7B1E`).
-- [ ] El botón X, el clic en el fondo oscuro y la tecla Escape cierran el modal sin agregar nada; al reabrir los campos están limpios y "Mamá" vuelve a estar activa.
-- [ ] Recargar `/kids/[id]` restaura la lista original de padres (el agregado desaparece).
-- [ ] 0 errores en consola del navegador en `/kids/[id]` con el modal abierto y cerrado.
+- [x] `npm run lint` y `npm run build` pasan sin errores ni warnings nuevos.
+- [x] `/kids/[id]` con el modal cerrado es idéntico a `perfil-nino.dc.html` (tarjeta de padres incluida; el resto de la página no cambia).
+- [x] "Vincular otro padre" abre el modal overlay sin navegación; grep reporta 0 matches de `link-parent` en `app/`.
+- [x] El modal es fiel a `vincular-padre.dc.html` a 1280px: tarjeta 480px `#FBF4EC` radio 24px, header con "Vincular padre" (Fredoka 18px) + "a {nombre}" 13px + botón X `#F0E6D8`/`#94887B`, banner `#E3ECFB` con texto `#3F5694`, inputs borde 1.5px `#EADFD0` radio 14px.
+- [x] Campos exactos: NOMBRE DEL PADRE/MADRE con placeholder "Ej. Diego Fernández"; EMAIL `type="email"` con placeholder "correo@ejemplo.com"; chips Mamá/Papá/Tutor/a con "Mamá" activa al abrir (borde `#9FB8EC`, fondo `#CCD8F4`, texto `#4E72C8`) y las otras dos inactivas.
+- [x] El recuadro amarillo (`#FBF1D6`, borde dashed `#E6D08A`) muestra un código de 5 caracteres Fredoka 34px tracking 7px `#8A7234` + "Vence en 7 días"; el código difiere entre dos aperturas consecutivas.
+- [x] "Enviar invitación" está deshabilitado con nombre vacío o email sin formato válido (p.ej. "diego@"), y se habilita solo con ambos válidos.
+- [x] Enviar con datos válidos cierra el modal y agrega al padre a "PADRES VINCULADOS" con su inicial, avatar ciclado, línea "{parentesco} · invitación enviada" y badge "PENDIENTE" (`#F7E7A6`/`#9A7B1E`).
+- [x] El botón X, el clic en el fondo oscuro y la tecla Escape cierran el modal sin agregar nada; al reabrir los campos están limpios y "Mamá" vuelve a estar activa.
+- [x] Recargar `/kids/[id]` restaura la lista original de padres (el agregado desaparece).
+- [x] 0 errores en consola del navegador en `/kids/[id]` con el modal abierto y cerrado.
 
 ## Decisiones
 
