@@ -1,7 +1,8 @@
 @import "tailwindcss";
 
 /*
- * OpenDayCare design tokens — palette from references/pantallas/feed.dc.html.
+ * OpenDayCare design tokens — palette from references/pantallas/feed.dc.html
+ * (plus auth tokens from login.dc.html / activar-cuenta.dc.html).
  * `inline` inlines token values into utilities (required for the font
  * variables defined by next/font on <html>).
  */
@@ -57,11 +58,24 @@
   --color-photo-border: #dbcdba;
   --color-photo-ink: #b0a290;
 
+  /* Auth screens (login / activate) */
+  --color-auth-bg: #fbf4ec; /* full-page auth background */
+  --color-brand-from: #f6a98e; /* login branding panel gradient */
+  --color-brand-mid: #f2937a;
+  --color-brand-to: #ec7e62;
+  --color-input-border: #eadfd0; /* auth form input border */
+  --color-placeholder: #b6a99b; /* input placeholder text */
+  --color-consent-bg: #fbf1d6; /* consent checkbox card */
+  --color-consent-ink: #8a7234;
+  --color-consent-check: #5fb97e; /* checkbox fill */
+
   /* Shadows */
   --shadow-card: 0 4px 16px -12px rgb(120 90 60 / 0.5);
   --shadow-composer: 0 4px 14px -10px rgb(120 90 60 / 0.4);
   --shadow-cta: 0 8px 18px -8px rgb(238 129 100 / 0.75);
   --shadow-kid: 0 4px 14px -12px rgb(120 90 60 / 0.5); /* kid list cards */
+  --shadow-auth-cta: 0 10px 22px -8px rgb(238 129 100 / 0.7); /* auth submit buttons */
+  --shadow-auth-icon: 0 12px 26px -10px rgb(238 129 100 / 0.65); /* sun icon (activate) */
 }
 
 /*
