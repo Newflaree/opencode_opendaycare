@@ -1,6 +1,6 @@
 # SPEC 03 — Login `/auth/login` y activación de cuenta `/auth/activate`
 
-> **Estado:** Approved
+> **Estado:** Implemented
 > **Depende on:** SPEC 01
 > **Fecha:** 2026-12-04
 > **Objetivo:** Implementar `references/pantallas/login.dc.html` como `/auth/login` (sin el selector "INGRESO COMO" — decisión del usuario) y `references/pantallas/activar-cuenta.dc.html` como `/auth/activate`, visualmente idénticos a los mockups, estáticos y sin backend, reestructurando el shell con el route group `(dashboard)` para que las pantallas de auth rendericen sin sidebar.
@@ -46,15 +46,15 @@ Ninguno nuevo. Sin DB ni estructuras: son pantallas estáticas de template. El �
 
 ## Criterios de aceptación
 
-- [ ] `npm run build` y `npm run lint` pasan sin errores ni warnings nuevos.
-- [ ] `/` y `/kids` siguen funcionando con sidebar, visualmente idénticos a antes del refactor (mismas URLs).
-- [ ] `/auth/login` y `/auth/activate` renderizan **sin sidebar**, a pantalla completa sobre fondo `#FBF4EC`.
-- [ ] El login **no** contiene "INGRESO COMO" ni los botones Personal/Familia.
-- [ ] Textos verbatim: "Iniciar sesión", "Ingresá para ver el día de hoy.", "¿Olvidaste tu contraseña?", "¿Te invitó la guardería? Activá tu cuenta", "El día de cada niño, compartido con su familia.", "Bienvenida a OpenDayCare", "Te invitaron a seguir a / Mateo · Sala Soles", "7K4P9", "Autorizo a la guardería a tomar y compartir fotos de mi hijo dentro de la app.", "¿Ya tenés cuenta? Iniciar sesión".
-- [ ] "Iniciar sesión" y "Activar mi cuenta" navegan a `/`; los links cruzados login ↔ activate usan `next/link`; "¿Olvidaste tu contraseña?" no navega.
-- [ ] El checkbox arranca marcado y alterna al click; inputs decorativos con los valores del mockup.
-- [ ] En <768px el login oculta el panel de branding; activate se ve correcto en móvil.
-- [ ] A 1280px+ no hay diferencias perceptibles de color, espaciado, radios ni sombras contra ambos mockups; sin `<link>` a Google Fonts (todo vía `next/font` + tokens `@theme`).
+- [x] `npm run build` y `npm run lint` pasan sin errores ni warnings nuevos.
+- [x] `/` y `/kids` siguen funcionando con sidebar, visualmente idénticos a antes del refactor (mismas URLs).
+- [x] `/auth/login` y `/auth/activate` renderizan **sin sidebar**, a pantalla completa sobre fondo `#FBF4EC`.
+- [x] El login **no** contiene "INGRESO COMO" ni los botones Personal/Familia.
+- [x] Textos verbatim: "Iniciar sesión", "Ingresá para ver el día de hoy.", "¿Olvidaste tu contraseña?", "¿Te invitó la guardería? Activá tu cuenta", "El día de cada niño, compartido con su familia.", "Bienvenida a OpenDayCare", "Te invitaron a seguir a / Mateo · Sala Soles", "7K4P9", "Autorizo a la guardería a tomar y compartir fotos de mi hijo dentro de la app.", "¿Ya tenés cuenta? Iniciar sesión".
+- [x] "Iniciar sesión" y "Activar mi cuenta" navegan a `/`; los links cruzados login ↔ activate usan `next/link`; "¿Olvidaste tu contraseña?" no navega.
+- [x] El checkbox arranca marcado y alterna al click; inputs decorativos con los valores del mockup.
+- [x] En <768px el login oculta el panel de branding; activate se ve correcto en móvil.
+- [x] A 1280px+ no hay diferencias perceptibles de color, espaciado, radios ni sombras contra ambos mockups; sin `<link>` a Google Fonts (todo vía `next/font` + tokens `@theme`).
 
 ## Decisiones
 
