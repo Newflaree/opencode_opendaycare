@@ -1,6 +1,6 @@
 # SPEC 04 — Modal "Agregar niño" en `/kids`
 
-> **Estado:** Approve
+> **Estado:** Implemented
 > **Depende on:** SPEC 01, SPEC 02
 > **Fecha:** 2026-12-04
 > **Objetivo:** Implementar `references/pantallas/agregar-nino.dc.html` como un modal que se abre desde el botón "Agregar niño" de `/kids` (no como ruta separada), con NOMBRE COMPLETO, FECHA DE NACIMIENTO y SALA obligatorios y el resto opcional, agregando el niño a la lista en memoria.
@@ -65,20 +65,20 @@ Convenciones:
 
 ## Criterios de aceptación
 
-- [ ] `npm run lint` y `npm run build` pasan sin errores ni warnings nuevos.
-- [ ] `/kids` con el modal cerrado es idéntico a `ninos.dc.html` (sin diferencias perceptibles de color, espaciado, radios ni sombras a 1280px).
-- [ ] "Agregar niño" abre el modal overlay sin navegación; grep reporta 0 matches de `/kids/new` en `app/`.
-- [ ] El modal abierto es fiel a `agregar-nino.dc.html` a 1280px: tarjeta 520px `#FBF4EC`, header con "Cancelar" `#94887B`/"Agregar niño" (Fredoka 18px)/"Guardar" `#D9583C`, labels 12px tracking .7px, inputs borde 1.5px `#EADFD0` radio 14px.
-- [ ] Campos exactos: NOMBRE COMPLETO con placeholder "Ej. Martina López"; FECHA DE NACIMIENTO como input `type="date"`; SALA como `<select>` con Soles, Lunas y Estrellas (Soles preseleccionada) y chevron; ALERGIAS con placeholder "Ej. Maní, Lactosa"; NOTAS MÉDICAS textarea con placeholder "Indicaciones, medicación, contactos…".
-- [ ] "Guardar" está deshabilitado con nombre vacío o sin fecha, y se habilita al completar ambos; guardar con nombre+fecha cierra el modal y agrega el niño.
-- [ ] El niño agregado aparece en su sección con inicial y edad derivadas ("N años · sin padres vinculados") y el conteo de la sección se incrementa.
-- [ ] Agregar un niño a Lunas crea abajo la sección "SALA LUNAS · 1 niños" con su tarjeta; sin niños en otra sala no existe sección extra.
-- [ ] Niño agregado con alergias → badge coral con la primera alergia en mayúsculas (`#FBD8CC`/`#D9684A`); sin alergias → chevron `#CBB89F`.
-- [ ] La tarjeta del niño agregado no navega a ninguna ruta (no hay link a `/kids/[id]`).
-- [ ] "Cancelar", clic en el fondo oscuro y tecla Escape cierran el modal sin agregar nada.
-- [ ] Recargar `/kids` restaura la lista original de 8 (el agregado desaparece).
-- [ ] El buscador sigue filtrando por nombre en todas las secciones y oculta las secciones vacías.
-- [ ] 0 errores en consola del navegador en `/kids` con el modal abierto y cerrado.
+- [x] `npm run lint` y `npm run build` pasan sin errores ni warnings nuevos.
+- [x] `/kids` con el modal cerrado es idéntico a `ninos.dc.html` (sin diferencias perceptibles de color, espaciado, radios ni sombras a 1280px).
+- [x] "Agregar niño" abre el modal overlay sin navegación; grep reporta 0 matches de `/kids/new` en `app/`.
+- [x] El modal abierto es fiel a `agregar-nino.dc.html` a 1280px: tarjeta 520px `#FBF4EC`, header con "Cancelar" `#94887B`/"Agregar niño" (Fredoka 18px)/"Guardar" `#D9583C`, labels 12px tracking .7px, inputs borde 1.5px `#EADFD0` radio 14px.
+- [x] Campos exactos: NOMBRE COMPLETO con placeholder "Ej. Martina López"; FECHA DE NACIMIENTO como input `type="date"`; SALA como `<select>` con Soles, Lunas y Estrellas (Soles preseleccionada) y chevron; ALERGIAS con placeholder "Ej. Maní, Lactosa"; NOTAS MÉDICAS textarea con placeholder "Indicaciones, medicación, contactos…".
+- [x] "Guardar" está deshabilitado con nombre vacío o sin fecha, y se habilita al completar ambos; guardar con nombre+fecha cierra el modal y agrega el niño.
+- [x] El niño agregado aparece en su sección con inicial y edad derivadas ("N años · sin padres vinculados") y el conteo de la sección se incrementa.
+- [x] Agregar un niño a Lunas crea abajo la sección "SALA LUNAS · 1 niños" con su tarjeta; sin niños en otra sala no existe sección extra.
+- [x] Niño agregado con alergias → badge coral con la primera alergia en mayúsculas (`#FBD8CC`/`#D9684A`); sin alergias → chevron `#CBB89F`.
+- [x] La tarjeta del niño agregado no navega a ninguna ruta (no hay link a `/kids/[id]`).
+- [x] "Cancelar", clic en el fondo oscuro y tecla Escape cierran el modal sin agregar nada.
+- [x] Recargar `/kids` restaura la lista original de 8 (el agregado desaparece).
+- [x] El buscador sigue filtrando por nombre en todas las secciones y oculta las secciones vacías.
+- [x] 0 errores en consola del navegador en `/kids` con el modal abierto y cerrado.
 
 ## Decisiones
 
