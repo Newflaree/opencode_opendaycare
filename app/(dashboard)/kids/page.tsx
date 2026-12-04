@@ -1,7 +1,7 @@
 import Link from "next/link";
-import Icon from "../_components/Icon";
-import KidsGrid from "../_components/KidsGrid";
-import { kids } from "../data/kids";
+import Icon from "../../_components/Icon";
+import KidsGrid from "../../_components/KidsGrid";
+import { kids } from "../../data/kids";
 
 export default function KidsPage() {
   return (

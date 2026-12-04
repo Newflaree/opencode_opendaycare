@@ -156,7 +156,7 @@ export default function Sidebar() {
               <span className="block text-xs text-muted">Maestra · Soles</span>
             </span>
             <Link
-              href="/login"
+              href="/auth/login"
               onClick={closeMenu}
               title="Cerrar sesión"
               className="flex size-8 shrink-0 items-center justify-center rounded-[10px] bg-cream text-muted-dark"

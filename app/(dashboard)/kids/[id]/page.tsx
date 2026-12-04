@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import Icon from "../../_components/Icon";
+import Icon from "../../../_components/Icon";
 import {
   kids,
   PARENT_STATUS_LABELS,
@@ -8,7 +8,7 @@ import {
   PARENT_STATUS_STYLES,
   type Kid,
   type Parent,
-} from "../../data/kids";
+} from "../../../data/kids";
 
 export function generateStaticParams() {
   return kids.map((kid) => ({ id: kid.id }));
