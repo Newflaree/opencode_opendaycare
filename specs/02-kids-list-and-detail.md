@@ -80,18 +80,18 @@ Convenciones (código en inglés, UI en español, como en SPEC 01):
 ## Criterios de aceptación
 
 - [x] `npm run lint` y `npm run build` pasan sin errores ni warnings nuevos.
-- [x] `/kids` y `/kids/mateo-fernandez` abren sin errores en consola del navegador.
-- [x] "Niños" activo en el sidebar (fondo `#FBE3D8`, texto `#D9583C`) tanto en `/kids` como en `/kids/[id]`.
-- [x] Textos verbatim de la lista: "GESTIÓN", "Niños", "Agregar niño", "Buscar niño…", "SALA SOLES", "8 niños" y las 8 tarjetas con nombres, edades y conteos de padres del mockup.
-- [x] Badges exactos de la lista: "MANÍ" y "LACTOSA" (`#FBD8CC`/`#D9684A`) en Mateo y Tomás, "VINCULAR" (`#F9D2DE`/`#C56486`) solo en Valentina; chevron `#CBB89F` en el resto.
-- [x] Hover de tarjeta: borde `#F2A78E`, `translateY(-2px)` y transición de .15s.
-- [x] El buscador filtra en tiempo real (escribir "sof" deja solo la tarjeta de Sofía) con el input idéntico al mockup.
-- [x] Grid de 2 columnas ≥768px y de 1 columna <768px.
-- [x] Detalle de Mateo con textos verbatim: "Volver a Niños", "3 años · Sala Soles", "Alergias y notas" + el texto del mockup, "12 mar 2022", "Soles", "feb 2025", "Resumen del día", "PADRES VINCULADOS", "Lucía Fernández · Mamá · activa" con badge ACTIVA, "Diego Fernández · Papá · invitación enviada" con badge PENDIENTE, "Vincular otro padre".
-- [x] Los detalles de los otros 7 niños renderizan sin errores; la caja de alergias solo aparece en niños con alergia; Valentina muestra únicamente el CTA de vinculación en la tarjeta de padres.
-- [x] Un id inexistente (p. ej. `/kids/pepe`) devuelve 404.
-- [x] Rutas renombradas en inglés: sidebar → `/kids`, `/notices`, `/account`, `/posts/new`; feed → `/posts/[id]` y `/posts/[id]/edit`; ningún link del código apunta a `/ninos`, `/avisos`, `/mi-cuenta`, `/crear-publicacion` ni `/detalle-publicacion`.
-- [x] A 1280px+ no hay diferencias perceptibles de color, espaciado, radios ni sombras contra ambos mockups.
+- [x] `/kids` y `/kids/mateo-fernandez` abren sin errores en consola del navegador (0 errores en consola).
+- [x] "Niños" activo en el sidebar (fondo `#FBE3D8`, texto `#D9583C`, fontWeight 800) tanto en `/kids` como en `/kids/[id]`.
+- [x] Textos verbatim de la lista: "GESTIÓN", "Niños", "Agregar niño", "Buscar niño…", "SALA SOLES", "8 niños" y las 8 tarjetas con nombres, edades y conteos de padres del mockup (Mateo 3a/2p, Sofía 2a/1p, Benjamín 3a/2p, Valentina 2a/sin, Tomás 3a/1p, Emma 2a/1p, Lucas 3a/1p, Olivia 2a/1p).
+- [x] Badges exactos de la lista: "MANÍ" y "LACTOSA" (`#FBD8CC`/`#D9684A`) en Mateo y Tomás, "VINCULAR" (`#F9D2DE`/`#C56486`) solo en Valentina; chevron `#CBB89F` en Sofía, Benjamín, Emma, Lucas y Olivia.
+- [x] Hover de tarjeta: borde `rgb(242, 167, 142)` (#F2A78E), translate `0px -2px` (-translate-y-0.5), transición de .15s (confirmado por clases Tailwind y evaluación runtime).
+- [x] El buscador filtra en tiempo real (escribir "sof" deja solo la tarjeta de Sofía Méndez) con el input idéntico al mockup.
+- [x] Grid de 2 columnas ≥768px (`md:grid-cols-2`) y de 1 columna <768px (`grid-cols-1`).
+- [x] Detalle de Mateo con textos verbatim: "Volver a Niños", "3 años · Sala Soles", "Alergias y notas" + "Alergia al maní. Evitar frutos secos. Lleva inhalador en la mochila.", "12 mar 2022", "Soles", "feb 2025", "Resumen del día", "PADRES VINCULADOS", "Lucía Fernández · Mamá · activa" con badge ACTIVA (`#3E9B6C`/`#CFEBD8`), "Diego Fernández · Papá · invitación enviada" con badge PENDIENTE (`#9A7B1E`/`#F7E7A6`), "Vincular otro padre".
+- [x] Los detalles de los otros 7 niños renderizan sin errores; la caja de alergias solo aparece en niños con alergia (Tomás tiene LACTOSA, los demás no); Valentina muestra únicamente el CTA de vinculación en la tarjeta de padres (sin padres listados).
+- [x] Un id inexistente (p. ej. `/kids/pepe`) devuelve 404 ("404 - This page could not be found.").
+- [x] Rutas renombradas en inglés: sidebar → `/kids`, `/notices`, `/account`, `/posts/new`; feed → `/posts/[id]` y `/posts/[id]/edit`; ningún link del código apunta a `/ninos`, `/avisos`, `/mi-cuenta`, `/crear-publicacion` ni `/detalle-publicacion` (grep: 0 matches).
+- [x] A 1280px+ no hay diferencias perceptibles de color, espaciado, radios ni sombras contra ambos mockups (comparación lado a lado de screenshots).
 
 ## Decisiones
 
