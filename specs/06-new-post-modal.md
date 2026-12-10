@@ -1,6 +1,6 @@
 # SPEC 06 — Modal "Nueva publicación" desde el sidebar
 
-> **Estado:** Approved
+> **Estado:** Implemented
 > **Depende on:** SPEC 01, SPEC 02
 > **Fecha:** 2026-12-04
 > **Objetivo:** Implementar `references/pantallas/crear-publicacion.dc.html` como un modal client-side que abre desde el botón "Nueva publicación" del sidebar (en cualquier página del dashboard) y desde el composer del feed, con chips PARA (niños, multiselección) y TIPO (7 tipos), publicando el post en un store en memoria compartido visible arriba del feed.
@@ -85,18 +85,18 @@ Convenciones:
 
 ## Criterios de aceptación
 
-- [ ] `npm run lint` y `npm run build` pasan sin errores ni warnings nuevos.
-- [ ] `/` sin posts creados es idéntico a `feed.dc.html` (el composer mantiene su estilo, ahora como botón).
-- [ ] "Nueva publicación" abre el modal overlay en `/`, `/kids` y `/kids/[id]` sin navegación; el composer del feed abre el mismo modal; grep reporta 0 matches de `/posts/new` en `app/`.
-- [ ] El modal es fiel a `crear-publicacion.dc.html` a 1280px: tarjeta 580px `#FBF4EC` radio 24px, header con "Cancelar" `#94887B`/"Nueva publicación" (Fredoka 18px)/"Publicar" `#D9583C`, labels 12px tracking .7px, sección FOTOS con sus dos tiles 96x96.
-- [ ] PARA muestra los 8 niños de Sala Soles con avatar e inicial + "Toda la sala"; "Mateo" está activo al abrir (fondo/borde `#3F362E`, texto blanco) y los demás inactivos (`#ECE0D0`/`#FFFDF9`/`#6E6359`); se pueden seleccionar varios niños y "Toda la sala" deselecciona a los niños.
-- [ ] TIPO muestra los 7 chips con "Comida" activa (fondo `#9A7B1E`, texto blanco) y los demás al 55% de opacidad; elegir otro tipo desactiva el anterior.
-- [ ] "Publicar" está deshabilitado con la descripción vacía y se habilita al escribir; al publicar cierra el modal.
-- [ ] Publicar con "Mateo" + "Comida" agrega al tope del feed una tarjeta con avatar M, "Mateo", hora actual "HH:MM", "publicado por vos", badge COMIDA (`#9A7B1E` sobre `#F7E7A6`), "Para: familia de Mateo", 0 likes y 0 comentarios.
-- [ ] Publicar con "Toda la sala" + "Anuncio" muestra autor "Anuncio general" con ícono megáfono, badge ANUNCIO y "Para: toda la sala".
-- [ ] "Cancelar", el clic en el fondo oscuro y la tecla Escape cierran sin publicar; al reabrir, el formulario volvió al estado inicial (Mateo + Comida, descripción vacía).
-- [ ] Un post publicado desde `/kids` sigue visible al navegar client-side a `/`; al recargar la página desaparece (vuelve el feed estático de 3).
-- [ ] 0 errores en consola del navegador con el modal abierto y cerrado en las tres páginas del dashboard.
+- [x] `npm run lint` y `npm run build` pasan sin errores ni warnings nuevos.
+- [x] `/` sin posts creados es idéntico a `feed.dc.html` (el composer mantiene su estilo, ahora como botón).
+- [x] "Nueva publicación" abre el modal overlay en `/`, `/kids` y `/kids/[id]` sin navegación; el composer del feed abre el mismo modal; grep reporta 0 matches de `/posts/new` en `app/`.
+- [x] El modal es fiel a `crear-publicacion.dc.html` a 1280px: tarjeta 580px `#FBF4EC` radio 24px, header con "Cancelar" `#94887B`/"Nueva publicación" (Fredoka 18px)/"Publicar" `#D9583C`, labels 12px tracking .7px, sección FOTOS con sus dos tiles 96x96.
+- [x] PARA muestra los 8 niños de Sala Soles con avatar e inicial + "Toda la sala"; "Mateo" está activo al abrir (fondo/borde `#3F362E`, texto blanco) y los demás inactivos (`#ECE0D0`/`#FFFDF9`/`#6E6359`); se pueden seleccionar varios niños y "Toda la sala" deselecciona a los niños.
+- [x] TIPO muestra los 7 chips con "Comida" activa (fondo `#9A7B1E`, texto blanco) y los demás al 55% de opacidad; elegir otro tipo desactiva el anterior.
+- [x] "Publicar" está deshabilitado con la descripción vacía y se habilita al escribir; al publicar cierra el modal.
+- [x] Publicar con "Mateo" + "Comida" agrega al tope del feed una tarjeta con avatar M, "Mateo", hora actual "HH:MM", "publicado por vos", badge COMIDA (`#9A7B1E` sobre `#F7E7A6`), "Para: familia de Mateo", 0 likes y 0 comentarios.
+- [x] Publicar con "Toda la sala" + "Anuncio" muestra autor "Anuncio general" con ícono megáfono, badge ANUNCIO y "Para: toda la sala".
+- [x] "Cancelar", el clic en el fondo oscuro y la tecla Escape cierran sin publicar; al reabrir, el formulario volvió al estado inicial (Mateo + Comida, descripción vacía).
+- [x] Un post publicado desde `/kids` sigue visible al navegar client-side a `/`; al recargar la página desaparece (vuelve el feed estático de 3).
+- [x] 0 errores en consola del navegador con el modal abierto y cerrado en las tres páginas del dashboard.
 
 ## Decisiones
 
