@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState, type ComponentType } from "react";
 import Icon, { type IconProps } from "./Icon";
+import { usePostComposer } from "./PostComposerProvider";
 
 function FeedIcon(props: IconProps) {
   return (
@@ -58,8 +59,14 @@ const NAV_ITEMS: NavItem[] = [
 export default function Sidebar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const pathname = usePathname();
+  const { openComposer } = usePostComposer();
 
   const closeMenu = () => setMenuOpen(false);
+
+  function handleNewPostClick() {
+    closeMenu();
+    openComposer();
+  }
 
   return (
     <>
@@ -110,16 +117,16 @@ export default function Sidebar() {
           </span>
         </Link>
 
-        <Link
-          href="/posts/new"
-          onClick={closeMenu}
+        <button
+          type="button"
+          onClick={handleNewPostClick}
           className="mb-[18px] flex w-full items-center justify-center gap-2 rounded-[14px] bg-linear-to-b from-cta-from to-cta-to px-3 py-3 text-[14.5px] font-extrabold text-white shadow-cta"
         >
           <Icon className="size-[17px]" stroke="#fff" strokeWidth={2.4}>
             <path d="M12 5v14M5 12h14" />
           </Icon>
           Nueva publicación
-        </Link>
+        </button>
 
         <nav className="flex flex-1 flex-col gap-1">
           {NAV_ITEMS.map((item) => {

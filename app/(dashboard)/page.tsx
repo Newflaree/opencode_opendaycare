@@ -1,51 +1,6 @@
-import Link from "next/link";
-import Icon from "../_components/Icon";
-import PostCard from "../_components/PostCard";
+import FeedView from "../_components/FeedView";
 import { posts } from "../data/posts";
 
 export default function Home() {
-  return (
-    <div className="mx-auto w-full max-w-[760px] px-10 pt-[34px] pb-20">
-      <div className="mb-6">
-        <p className="mb-1 text-[12.5px] font-extrabold tracking-[0.8px] text-coral">
-          GUARDERÍA · SALA SOLES
-        </p>
-        <h1 className="font-display text-[30px] font-semibold text-ink">
-          Buenas, Caro
-        </h1>
-        <p className="mt-[5px] text-[14.5px] text-muted-dark">
-          12 niños · martes 17 jun
-        </p>
-      </div>
-
-      <Link
-        href="/posts/new"
-        className="mb-6 flex items-center gap-3.5 rounded-[18px] border border-card-border bg-card px-[18px] py-3.5 shadow-composer"
-      >
-        <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-accent font-display text-[16px] font-semibold text-white">
-          C
-        </span>
-        <span className="flex-1 text-[15px] text-muted">Compartí un momento…</span>
-        <span className="flex size-[38px] shrink-0 items-center justify-center rounded-[12px] bg-coral-tint text-coral-soft">
-          <Icon className="size-[19px]">
-            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
-            <circle cx="12" cy="13" r="4" />
-          </Icon>
-        </span>
-      </Link>
-
-      <div className="mb-3.5 flex items-center gap-3.5">
-        <span className="text-[12.5px] font-extrabold tracking-[0.8px] text-label">
-          PUBLICADO HOY
-        </span>
-        <span className="h-px flex-1 bg-divider" />
-      </div>
-
-      <div className="flex flex-col gap-4">
-        {posts.map((post) => (
-          <PostCard key={post.id} post={post} />
-        ))}
-      </div>
-    </div>
-  );
+  return <FeedView posts={posts} />;
 }
