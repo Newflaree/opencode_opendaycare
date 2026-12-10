@@ -49,17 +49,26 @@ Before the final response, run one reporting pass. If candidates remain, from th
 
 ## Workflow: specs
 
-- Features follow the spec-driven method. Skills live in `.agents/skills/` (`spec`, `spec-impl`), pinned in `skills-lock.json`.
+- Features follow the spec-driven method. Skills live in `.agents/skills/` (`spec`, `spec-impl`, `supabase`, `supabase-postgres-best-practices`), pinned in `skills-lock.json`.
 - `/spec` writes numbered specs to `specs/` (folder is created on first use). `/spec-impl` only implements a spec whose `**Status:**` means Approved, and creates a branch named after the spec.
 - `/verify-spec` (`.opencode/commands/verify-spec.md`) verifies a spec's acceptance criteria: it takes the spec as number (`01`), slug (`home-feed`) or path, and with no argument it lists specs and asks. It runs in the current session via the `spec-verifier` agent (`.opencode/agents/spec-verifier.md`).
 - The `spec-verifier` agent classifies each criterion (static/code/visual/behavior) and verifies it with real evidence: `npm run lint` + `npm run build`, code inspection checked against current Next.js docs (Context7 + `node_modules/next/dist/docs/`), and Playwright against `references/pantallas/*.dc.html` (screenshots go in `.playwright-mcp/`). It fixes minor failures in code (English) and marks the spec's checkboxes; structural failures stay unchecked and are reported instead of improvised. With every criterion passing it sets the spec status to "Implemented". It does not commit or push.
 - Workflow per spec: `/spec` → approve → `/spec-impl` (branch) → `/verify-spec` → user decides merge/versioning.
 - Reply in the same language as the user's prompt; specs and mockups are Spanish.
 
+## Supabase
+
+- The app's backend is Supabase (Postgres + Auth). Two skills from `supabase/agent-skills` are installed in `.agents/skills/` and pinned in `skills-lock.json`:
+  - `supabase` — Supabase guidance (client setup, Auth, RLS, Edge Functions, Realtime, debugging). Load it for ANY task involving Supabase.
+  - `supabase-postgres-best-practices` — Postgres rules for schema design, migrations, RLS, indexes, triggers, and query performance. Load it BEFORE creating or altering tables/columns, writing SQL, or changing anything that lives in Postgres.
+- Database schema reference: the target schema (tables, columns, references) is documented in the `07-DB-Schema` project reference (`opendaycare-database-schema.md`). It is design-only — nothing is implemented in the database yet. Apply it through migrations, not by hand.
+- The Supabase MCP server is connected (tools under `tools["supabase"]` in Code Mode `execute`). Inspect existing tables before making schema changes; apply migrations carefully since they run against the project's database.
+
 ## MCPs
 
 - Playwright: screenshots and anything Playwright-related must go in `.playwright-mcp/` (git-ignored).
 - Context7: use it for up-to-date framework docs instead of relying on training data.
+- Supabase: use it for database inspection, SQL, migrations, logs, and project management — not for schema design decisions (those follow the skills above).
 
 
 ### Reglas de código
