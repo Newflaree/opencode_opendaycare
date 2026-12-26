@@ -56,21 +56,66 @@ Before the final response, run one reporting pass. If candidates remain, from th
 - Workflow per spec: `/spec` → approve → `/spec-impl` (branch) → `/verify-spec` → user decides merge/versioning.
 - Reply in the same language as the user's prompt; specs and mockups are Spanish.
 
-## Supabase
+## Server & database (self-hosted — replaces Supabase)
 
-- The app's backend is Supabase (Postgres + Auth). Two skills from `supabase/agent-skills` are installed in `.agents/skills/` and pinned in `skills-lock.json`:
-  - `supabase` — Supabase guidance (client setup, Auth, RLS, Edge Functions, Realtime, debugging). Load it for ANY task involving Supabase.
-  - `supabase-postgres-best-practices` — Postgres rules for schema design, migrations, RLS, indexes, triggers, and query performance. Load it BEFORE creating or altering tables/columns, writing SQL, or changing anything that lives in Postgres.
-- Database schema reference: the target schema (tables, columns, references) is documented in the `07-DB-Schema` project reference (`opendaycare-database-schema.md`). It is design-only — `public.daycares` is already implemented (SPEC 07); the rest arrives table-by-table via future specs.
-- **Migration policy — ALWAYS use migrations for ANY database change.** Every time the database is manipulated (schema changes, DDL, seeds, data fixes), the change goes through a migration applied via MCP `tools.supabase.apply_migration` (`snake_case` name, full SQL in the call). Never make persistent changes with loose `execute_sql` — `execute_sql` is only for read-only inspection and verification (`select`, `pg_class`, `pg_policies`, …).
-- After applying a migration, mirror it locally in `supabase/migrations/<version>_<name>.sql` with the same version timestamp reported by the remote history (`supabase_migrations.schema_migrations`), verbatim SQL. The remote history and the local files must stay in sync; specs document the contractual SQL.
-- The Supabase MCP server is connected (tools under `tools["supabase"]` in Code Mode `execute`). Inspect existing tables before making schema changes; apply migrations carefully since they run against the project's database.
+### Server access (`nwflserver`)
+
+- SSH alias: `ssh server125` (key-based auth). Debian 13, Tailscale IP `100.65.199.126`.
+- Docker works without sudo (`docker` group). `sudo` needs a password — never attempt interactive sudo; if something requires root, tell the user instead.
+- Disks: OS on NVMe; the **Samsung SSD 870 EVO 1TB is mounted at `/mnt/data`** and holds all persistent service data.
+- The server is a **shared homelab**: it runs `gitea` (+ `gitea-runner`), `portainer`, `open-webui`, `demo-web-*` / `demo-api-*`, and a shared `postgres` container. Only two things are ours: the **`cloudbeaver` container** and the **`opendaycare` database**. Never modify, restart, or delete anything else.
+
+### Postgres instance
+
+- Single shared container `postgres` (postgres:16-alpine), port `5432`, data bind-mounted at `/mnt/data/postgres/main`. It also hosts `demo_dev`, `demo_prod`, and `pruebas` databases — **never touch those**.
+- Remote auth is `scram-sha-256` (pg_hba). Note: port 5432 is published on `0.0.0.0` (pre-existing server config — reachable from the LAN). That's a pending hardening decision for the user; do not change it unilaterally.
+- Our database: `opendaycare`, with least-privilege roles:
+  - `opendaycare_admin` — migrations/DDL (used by the MCP and the CloudBeaver admin connection). Connection limit 10.
+  - `opendaycare_app` — future Next.js runtime, DML only (grants come from `alter default privileges`, so migration-created tables are automatically readable/writable by it). Connection limit 20.
+  - `opendaycare_readonly` — MCP inspection, read-only **enforced by the server**. Connection limit 10.
+- Emergency superuser access (break-glass only, e.g. verifying something the MCP cannot see): `ssh server125 'docker exec postgres psql -U camilo -d opendaycare'`. The migration policy below still applies — never use it for persistent changes.
+
+### Credentials & secrets
+
+- Generated on the server (never through chats/tool outputs). Three synchronized copies: `mcp-server/.env`, root `.env` (both git-ignored), and `~/opendaycare-db.env` on the server (chmod 600).
+- Never commit secrets, paste them in conversations, or print them in tool output. To rotate: `alter role ... password` on the server, then update the three copies.
+
+### opendaycare-postgres MCP
+
+- Source: `mcp-server/` (TypeScript, `@modelcontextprotocol/server` + `pg`). Registered as `postgres` in `opencode.json`; tools are under `tools["postgres"]` in Code Mode `execute`.
+- Toolset (replicates the Supabase MCP subset this project uses):
+  - `apply_migration` — transactional DDL as `opendaycare_admin`; version = UTC `YYYYMMDDHHMMSS`, unique `snake_case` names, recorded in `migrations.schema_migrations` (bootstrapped automatically on server startup).
+  - `execute_sql` — read-only queries (server-enforced): `select`, `pg_catalog`, `information_schema`, `explain`, etc.
+  - `list_tables`, `list_migrations`, `list_extensions`, `get_connection_info` (non-secret info).
+- Rebuild after code changes: `cd mcp-server && npm install && npm run build`. End-to-end test harness: `node test/client.mjs` (raw JSON-RPC over stdio; `--apply-baseline FILE` applies a migration from a file).
+- Read the tool descriptions before use — they encode the policy reminders.
+
+### CloudBeaver (web UI for humans)
+
+- `http://100.65.199.126:8978` — **Tailscale only** (bound to the Tailscale IP; the LAN cannot reach it). Container `cloudbeaver`, workspace persisted at `/mnt/data/cloudbeaver/workspace`.
+- UI login: `cbadmin` (local auth, anonymous access disabled). The password is not in the repo — the user keeps it in a password manager; losing it requires manual recovery inside the container.
+- Preconfigured connections in the `opendaycare` folder (credentials encrypted by CloudBeaver after first use): `readonly` (read-only by the UI **and** the server) and `admin` (full access; as table owner it bypasses RLS).
+- Purpose: inspection and data fixes for the user. Structural changes must still go through MCP migrations to keep `db/migrations` in sync.
+
+### Schema & migrations
+
+- Load the `supabase-postgres-best-practices` skill BEFORE creating or altering tables/columns, writing SQL, or changing anything that lives in Postgres. (The `supabase` skill is still installed, but its platform-specific parts — hosted Auth, Data API, Edge Functions — no longer apply.)
+- Schema reference: the target schema is documented in the `07-DB-Schema` project reference (`opendaycare-database-schema.md`). It is design-only; tables arrive one by one via specs. Supabase-era notes are adapted: `auth.users` becomes app-owned auth (future spec — doesn't exist yet), and `updated_at` maintenance uses the shared `public.set_updated_at()` trigger function instead of the `moddatetime` extension — attach it to every new table with `updated_at`.
+- Implemented so far: `public.daycares` (baseline migration `20261226220609_create_daycares`, seed "Guardería Sala Soles"). RLS is enabled with **no policies**: app/readonly roles see no rows by design until the auth spec defines policies; the table owner (admin) bypasses RLS.
+- **Migration policy — ALWAYS use migrations for ANY database change.** Every database manipulation (schema changes, DDL, seeds, data fixes) goes through `tools["postgres"].apply_migration`. Never make persistent changes with loose SQL — `execute_sql` and emergency psql are for inspection/verification only.
+- After applying a migration, mirror it locally in `db/migrations/<version>_<name>.sql` with the exact version returned by the tool, verbatim SQL. The remote history and the local files must stay in sync; specs document the contractual SQL. Cleanup (e.g. dropping a temporary table) is also a migration.
+
+### Known gaps (do not assume these exist)
+
+- **No automated backups yet** (no pg_dump cron). Flag it to the user before anything data-critical lands.
+- **No app auth yet** — the auth spec is pending; don't wire login flows to any database auth.
+- Postgres LAN exposure (see Postgres instance above) — pending user decision.
 
 ## MCPs
 
 - Playwright: screenshots and anything Playwright-related must go in `.playwright-mcp/` (git-ignored).
 - Context7: use it for up-to-date framework docs instead of relying on training data.
-- Supabase: use it for database inspection, SQL, migrations, logs, and project management — not for schema design decisions (those follow the skills above).
+- postgres (opendaycare-postgres, local package in `mcp-server/`): use it for database inspection, read-only SQL, and migrations — not for schema design decisions (those follow the skills above).
 
 
 ### Reglas de código

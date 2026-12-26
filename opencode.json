@@ -6,10 +6,15 @@
       "type": "local",
       "command": ["npx", "-y", "@playwright/mcp@latest"],
       "enabled": true
+    },
+    "postgres": {
+      "type": "local",
+      "command": ["node", "mcp-server/dist/index.js"],
+      "enabled": true
     }
   },
   "references": {
-    "docs": {
+    "db-schema": {
       "path": "../07-DB-Schema",
       "description": "Schema de base de datos, tablas, comumnas y referencias a crear, esto no está implementado en la base de datos, solo es para referencia."
     }
