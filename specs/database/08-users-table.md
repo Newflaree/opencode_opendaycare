@@ -1,6 +1,6 @@
 # SPEC 08 — Tablas `auth_users` + `users` con sus enums
 
-> **Estado:** Draft
+> **Estado:** Implemented
 > **Depende on:** SPEC 07 (`public.daycares` ya existe con la guardería seed "Guardería Sala Soles")
 > **Fecha:** 2026-12-26
 > **Objetivo:** Crear los enums `user_role` y `user_status`, la tabla de credenciales `public.auth_users` y la tabla de perfil `public.users` (N usuarios → 1 daycare) vía migración MCP, con trigger de creación automática del perfil y seed de un usuario staff demo.
@@ -144,15 +144,15 @@ Convenciones aplicadas: PK `uuid` (`gen_random_uuid()` en `auth_users`; `users.i
 
 ## Criterios de aceptación
 
-- [ ] `list_migrations` muestra la migración `create_users` aplicada sin errores.
-- [ ] `list_tables verbose` muestra `public.auth_users` (`id`, `email`, `password_hash`, `raw_user_meta_data`, `created_at`, `updated_at`) y `public.users` (`id`, `daycare_id`, `role`, `status`, `full_name`, `avatar_url`, `notify_on_post`, `daily_summary_enabled`, `created_at`, `updated_at`) con los tipos correctos.
-- [ ] `enum_range` devuelve exactamente `staff`/`parent`/`admin` para `user_role` y `pending`/`active` para `user_status`.
-- [ ] `relrowsecurity = true` para `auth_users` y `users`, y cero policies en `pg_policies` sobre ellas.
-- [ ] `pg_constraint` muestra la FK `users.id → auth_users(id)` con `ON DELETE CASCADE` y la FK `users.daycare_id → daycares(id)`.
-- [ ] `pg_trigger` muestra `set_updated_at` en ambas tablas y `on_auth_user_created` en `auth_users`.
-- [ ] El join del seed devuelve 1 fila: "María López", rol `staff`, status `active`, guardería "Guardería Sala Soles", `maria@salasoles.demo`, hash `pending-reset` — el trigger creó el perfil automáticamente.
-- [ ] `db/migrations/<version>_create_users.sql` existe con el SQL verbatim y la versión exacta del MCP.
-- [ ] El código de la app no cambia (solo DB remota + espejo local + este archivo).
+- [x] `list_migrations` muestra la migración `create_users` aplicada sin errores.
+- [x] `list_tables verbose` muestra `public.auth_users` (`id`, `email`, `password_hash`, `raw_user_meta_data`, `created_at`, `updated_at`) y `public.users` (`id`, `daycare_id`, `role`, `status`, `full_name`, `avatar_url`, `notify_on_post`, `daily_summary_enabled`, `created_at`, `updated_at`) con los tipos correctos.
+- [x] `enum_range` devuelve exactamente `staff`/`parent`/`admin` para `user_role` y `pending`/`active` para `user_status`.
+- [x] `relrowsecurity = true` para `auth_users` y `users`, y cero policies en `pg_policies` sobre ellas.
+- [x] `pg_constraint` muestra la FK `users.id → auth_users(id)` con `ON DELETE CASCADE` y la FK `users.daycare_id → daycares(id)`.
+- [x] `pg_trigger` muestra `set_updated_at` en ambas tablas y `on_auth_user_created` en `auth_users`.
+- [x] El join del seed devuelve 1 fila: "María López", rol `staff`, status `active`, guardería "Guardería Sala Soles", `maria@salasoles.demo`, hash `pending-reset` — el trigger creó el perfil automáticamente.
+- [x] `db/migrations/<version>_create_users.sql` existe con el SQL verbatim y la versión exacta del MCP.
+- [x] El código de la app no cambia (solo DB remota + espejo local + este archivo).
 
 ## Decisiones tomadas y descartadas
 
