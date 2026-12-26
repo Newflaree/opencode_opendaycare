@@ -1,6 +1,6 @@
 # SPEC 08 — Tablas `auth_users` + `users` con sus enums
 
-> **Estado:** Draft
+> **Estado:** Approved
 > **Depende on:** SPEC 07 (`public.daycares` ya existe con la guardería seed "Guardería Sala Soles")
 > **Fecha:** 2026-12-26
 > **Objetivo:** Crear los enums `user_role` y `user_status`, la tabla de credenciales `public.auth_users` y la tabla de perfil `public.users` (N usuarios → 1 daycare) vía migración MCP, con trigger de creación automática del perfil y seed de un usuario staff demo.
